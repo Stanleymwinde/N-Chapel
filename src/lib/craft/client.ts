@@ -15,22 +15,39 @@ const REVALIDATE = Number(process.env.CRAFT_REVALIDATE ?? 300);
 
 export const CRAFT_TAG = "craft";
 
+/** Longer URLs are sent as POST (servers commonly reject URLs over ~8 KB). */
+const MAX_GET_URL = 2000;
+
 /** True when a Craft endpoint is configured. */
 export const craftEnabled = ENDPOINT !== "";
 
 export async function craftQuery<T>(query: string, variables: Record<string, unknown> = {}): Promise<T | null> {
   if (!craftEnabled) return null;
 
+  const compact = query.replace(/\s+/g, " ").trim();
+  const hasVars = Object.keys(variables).length > 0;
   const url = new URL(ENDPOINT);
-  url.searchParams.set("query", query.replace(/\s+/g, " ").trim());
-  if (Object.keys(variables).length) url.searchParams.set("variables", JSON.stringify(variables));
+  url.searchParams.set("query", compact);
+  if (hasVars) url.searchParams.set("variables", JSON.stringify(variables));
+  // Page queries can be tens of KB; the CMS server rejects long URLs (414), so send
+  // those as POST. `force-cache` makes Next.js cache POSTs too (keyed on the body).
+  const usePost = url.href.length > MAX_GET_URL;
+
+  const headers: Record<string, string> = {
+    Accept: "application/json",
+    ...(TOKEN ? { Authorization: `Bearer ${TOKEN}` } : {}),
+  };
 
   try {
-    const res = await fetch(url, {
-      headers: {
-        Accept: "application/json",
-        ...(TOKEN ? { Authorization: `Bearer ${TOKEN}` } : {}),
-      },
+    const res = await fetch(usePost ? ENDPOINT : url, {
+      ...(usePost
+        ? {
+            method: "POST",
+            headers: { ...headers, "Content-Type": "application/json" },
+            body: JSON.stringify(hasVars ? { query: compact, variables } : { query: compact }),
+            cache: "force-cache" as const,
+          }
+        : { headers }),
       next: { revalidate: REVALIDATE, tags: [CRAFT_TAG] },
     });
     if (!res.ok) {
