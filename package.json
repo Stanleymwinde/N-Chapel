@@ -11,17 +11,12 @@
     "postinstall": "chakra typegen src/theme/index.ts",
     "typecheck": "tsc --noEmit",
     "placeholders": "node scripts/generate-placeholders.mjs",
-    "craft:export": "tsx scripts/craft/export-content.ts",
-    "preview": "opennextjs-cloudflare build && opennextjs-cloudflare preview",
-    "deploy": "opennextjs-cloudflare build && opennextjs-cloudflare deploy",
-    "upload": "opennextjs-cloudflare build && opennextjs-cloudflare upload",
-    "cf-typegen": "wrangler types --env-interface CloudflareEnv cloudflare-env.d.ts"
+    "craft:export": "tsx scripts/craft/export-content.ts"
   },
   "dependencies": {
     "@chakra-ui/react": "^3.38.0",
     "@emotion/cache": "^11.14.0",
     "@emotion/react": "^11.14.0",
-    "@opennextjs/cloudflare": "^1.20.19",
     "lucide-react": "^1.73.0",
     "next": "16.4.6",
     "next-themes": "^0.4.6",
@@ -36,8 +31,7 @@
     "eslint": "^9",
     "eslint-config-next": "16.4.6",
     "tsx": "4.20.6",
-    "typescript": "^5",
-    "wrangler": "^4.169.0"
+    "typescript": "^5"
   },
   "packageManager": "pnpm@12.18.0"
 }
