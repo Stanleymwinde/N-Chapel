@@ -6,6 +6,7 @@ import { Img } from "@/components/Img";
 import { RichText } from "@/components/RichText";
 import { enter, FormCard, Ringed, sectionHeading, SmallCrumbs, WelcomeRibbons, Wrap } from "@/components/new-here/NewHereParts";
 import { ChLi, ChOl } from "@/components/primitives";
+import { photo, withCraft } from "@/lib/cms/pages";
 
 export const metadata = pageMetadata({
   title: "Next steps",
@@ -13,7 +14,8 @@ export const metadata = pageMetadata({
   path: "/new-here/next-steps",
 });
 
-export default function NextStepsPage() {
+export default async function NextStepsPage() {
+  await withCraft("site", "pagePhotos", "nextSteps");
   return (
     <>
       {/* Hero: centred title with "next" ringed, then a wide photograph */}
@@ -34,7 +36,7 @@ export default function NextStepsPage() {
             </Box>
           </Stack>
           <Box position="relative" mt={{ base: "10", md: "16" }} aspectRatio={{ base: "4 / 3", md: "1200 / 423" }} borderRadius="14px" overflow="hidden" bg="bg.muted" css={enter(210)}>
-            <Img slot="nextsteps.hero" priority sizes="(min-width: 1280px) 1200px, 100vw" />
+            <Img slot={photo("nextsteps.hero")} priority sizes="(min-width: 1280px) 1200px, 100vw" />
           </Box>
         </Wrap>
       </Box>

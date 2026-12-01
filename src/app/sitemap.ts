@@ -4,6 +4,7 @@ import { resources } from "@content/library/resources";
 import { series } from "@content/library/series";
 import { seasons } from "@content/library/seasons";
 import { getPosts, getPublications, getPublishedEvents } from "@/lib/cms";
+import { withCraft } from "@/lib/cms/pages";
 import { parseDate } from "@/lib/dates";
 import { isUpcoming, nairobiToday } from "@/lib/events";
 
@@ -57,6 +58,7 @@ const staticRoutes = [
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const now = new Date();
+  await withCraft("library");
   const [publishedEvents, posts, publications] = await Promise.all([getPublishedEvents(), getPosts(), getPublications()]);
   const url = (path: string) => `${site.url}${path === "/" ? "" : path}`;
   return [

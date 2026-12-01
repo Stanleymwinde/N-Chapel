@@ -11,6 +11,8 @@ const nextConfig: NextConfig = {
       { protocol: "https", hostname: "cms.nairobichapelngongroad.org" },
       ...(process.env.CRAFT_ASSETS_HOST ? [{ protocol: "http" as const, hostname: process.env.CRAFT_ASSETS_HOST }] : []),
     ],
+    // Only when testing against a CMS copy on this computer (CRAFT_ASSETS_HOST=localhost)
+    ...(process.env.CRAFT_ASSETS_HOST === "localhost" ? { dangerouslyAllowLocalIP: true } : {}),
   },
   experimental: {
     optimizePackageImports: ["@chakra-ui/react", "lucide-react"],

@@ -2,7 +2,7 @@
 
 import NextLink from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useRef, useState } from "react";
+import { createContext, useContext, useEffect, useRef, useState } from "react";
 import { Accordion, Box, chakra, CloseButton, Container, Drawer, HStack, Portal, Stack, Text } from "@chakra-ui/react";
 import { ChevronDown, Clock, MapPin, Menu } from "lucide-react";
 import type { NavItem, NavLink } from "@content/navigation";
@@ -10,10 +10,15 @@ import { site } from "@content/site";
 import { LinkButton, Button } from "../Button";
 import { Logo } from "./Logo";
 
+/** Site details shown in the header; the layout passes Craft's values (see src/lib/cms/pages.ts). */
+export type HeaderInfo = { serviceTimesShort: string; mapUrl: string };
+const InfoContext = createContext<HeaderInfo>({ serviceTimesShort: site.serviceTimesShort, mapUrl: site.mapUrl });
+
 const isActive = (pathname: string, href: string) => (href === "/" ? pathname === "/" : pathname === href || pathname.startsWith(`${href}/`));
 
 /** Slim top strip: times, place, directions. */
 function TopStrip({ overlay }: { overlay: boolean }) {
+  const info = useContext(InfoContext);
   return (
     <Box
       bg={overlay ? "transparent" : "night.900"}
@@ -27,14 +32,14 @@ function TopStrip({ overlay }: { overlay: boolean }) {
         <HStack h="40px" gap={{ base: "3", md: "5" }} justifyContent={{ base: "space-between", md: "flex-start" }} flexWrap="nowrap" overflow="hidden" whiteSpace="nowrap">
           <HStack gap="2">
             <Clock size={15} aria-hidden="true" />
-            <span>{site.serviceTimesShort}</span>
+            <span>{info.serviceTimesShort}</span>
           </HStack>
           <HStack gap="2" display={{ base: "none", sm: "flex" }}>
             <MapPin size={15} aria-hidden="true" />
             <span>Ngong Road, Nairobi</span>
           </HStack>
           <chakra.a
-            href={site.mapUrl}
+            href={info.mapUrl}
             target="_blank"
             rel="noopener noreferrer"
             fontWeight="600"
@@ -231,6 +236,7 @@ function DesktopItem({
 
 /** Full-screen mobile menu with accordions; focus trapped and restored by Drawer. */
 function MobileMenu({ nav, pathname, overlay }: { nav: NavItem[]; pathname: string; overlay: boolean }) {
+  const info = useContext(InfoContext);
   const [open, setOpen] = useState(false);
 
   useEffect(() => {
@@ -376,7 +382,7 @@ function MobileMenu({ nav, pathname, overlay }: { nav: NavItem[]; pathname: stri
             <Drawer.Footer flexDirection="column" alignItems="stretch" gap="3" px="5" py="4" borderTopWidth="1px" borderColor="border" bg="bg.warm">
               <HStack gap="2" color="fg.muted" textStyle="small" justifyContent="center">
                 <Clock size={16} aria-hidden="true" />
-                <span>{site.serviceTimesShort} · Ngong Road</span>
+                <span>{info.serviceTimesShort} · Ngong Road</span>
               </HStack>
               <HStack gap="3">
                 <LinkButton href="/new-here" variant="secondary" size="lg" flex="1">
@@ -401,7 +407,7 @@ const LIGHT_HERO_PREFIXES = ["/resources/", "/blog/", "/publications/", "/minist
 /** Inner pages that open on warm paper (the band matches, no seam). */
 const WARM_HERO_PATHS = ["/contact"];
 
-export function SiteHeader({ nav }: { nav: NavItem[] }) {
+export function SiteHeader({ nav, info }: { nav: NavItem[]; info?: HeaderInfo }) {
   const pathname = usePathname() ?? "/";
   const [openId, setOpenId] = useState<string | null>(null);
   const [scrolled, setScrolled] = useState(false);
@@ -424,6 +430,7 @@ export function SiteHeader({ nav }: { nav: NavItem[] }) {
   const bandBg = atTop ? (isHome ? "transparent" : warmTop ? "bg.warm" : lightTop ? "bg.canvas" : "night.900") : "transparent";
 
   return (
+    <InfoContext.Provider value={info ?? { serviceTimesShort: site.serviceTimesShort, mapUrl: site.mapUrl }}>
     <Box as="header" position="sticky" top="0" zIndex="sticky">
       {/* No strip on the homepage: the hero already shows times and place */}
       {!isHome && <TopStrip overlay={false} />}
@@ -468,5 +475,6 @@ export function SiteHeader({ nav }: { nav: NavItem[] }) {
         </Container>
       </Box>
     </Box>
+    </InfoContext.Provider>
   );
 }

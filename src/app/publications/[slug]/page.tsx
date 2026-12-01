@@ -11,6 +11,7 @@ import { PublicationCard } from "@/components/publications/PublicationCard";
 import { PublicationCover } from "@/components/publications/PublicationCover";
 import { pagesLabel, publishedLabel, sizeLabel } from "@/components/publications/meta";
 import { pageMetadata } from "@/lib/metadata";
+import { withCraft } from "@/lib/cms/pages";
 
 /** Publications added in Craft after the build get their page on first visit. */
 export const dynamicParams = true;
@@ -39,6 +40,7 @@ const COMPASS_SUMMARY = [
 ];
 
 export default async function PublicationPage({ params }: { params: Promise<{ slug: string }> }) {
+  await withCraft("site", "pagePhotos");
   const { slug } = await params;
   const pub = await getPublicationBySlug(slug);
   if (!pub) notFound();

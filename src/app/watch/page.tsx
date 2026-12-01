@@ -11,6 +11,7 @@ import { Breadcrumbs } from "@/components/layout/Breadcrumbs";
 import { LearnMore, learnMoreHover } from "@/components/ministries/Circled";
 import { MinistryClosing } from "@/components/ministries/MinistryClosing";
 import { ChA } from "@/components/primitives";
+import { photo, withCraft } from "@/lib/cms/pages";
 
 export const metadata = pageMetadata({
   title: "Watch",
@@ -117,6 +118,7 @@ function EpisodeCard({ e, look }: { e: Episode; look: Look }) {
 }
 
 export default async function WatchPage() {
+  await withCraft("site", "pagePhotos", "watch");
   const latestSermon = await getLatestSermon();
   const { services, episodes } = splitVideos(await getChannelVideos());
   const latest = services[0];
@@ -136,7 +138,7 @@ export default async function WatchPage() {
             </Box>
             <Box position="relative" borderRadius="14px" overflow="hidden" bg="#2A2233" color="white">
               <Box position="absolute" inset="0">
-                <Img slot="watch.hero" priority decorative sizes="(min-width: 1064px) 1000px, 100vw" />
+                <Img slot={photo("watch.hero")} priority decorative sizes="(min-width: 1064px) 1000px, 100vw" />
               </Box>
               <Box position="absolute" inset="0" bg="rgba(20, 15, 26, 0.78)" aria-hidden="true" />
 
@@ -185,7 +187,7 @@ export default async function WatchPage() {
                       </HStack>
                     </Stack>
                   ) : (
-                    <LiteYouTube id={latestSermon.youtubeId} title={latestSermon.title} poster="watch.hero" />
+                    <LiteYouTube id={latestSermon.youtubeId} title={latestSermon.title} poster={photo("watch.hero")} />
                   )}
                 </Box>
               </Stack>

@@ -18,6 +18,8 @@ type Props = {
   formId: string;
   /** note under the list, e.g. a TODO to confirm the teams */
   note?: string;
+  /** WhatsApp link (from Craft's site details) */
+  whatsappUrl?: string;
 };
 
 const groupLabel = { fontSize: "0.6875rem", fontWeight: "600", letterSpacing: "0.08em", textTransform: "uppercase", color: "stone.500", lineHeight: "normal" } as const;
@@ -30,7 +32,7 @@ const groupLabel = { fontSize: "0.6875rem", fontWeight: "600", letterSpacing: "0
  *   with a WhatsApp button and a link to the form.
  * Choosing a team also preselects it in the sign-up form below.
  */
-export function TeamFinder({ teams, areas, guide, formId, note }: Props) {
+export function TeamFinder({ teams, areas, guide, formId, note, whatsappUrl }: Props) {
   const [area, setArea] = useState<string | null>(null);
   const [query, setQuery] = useState("");
   const [open, setOpen] = useState(false);
@@ -210,7 +212,7 @@ export function TeamFinder({ teams, areas, guide, formId, note }: Props) {
               ))}
             </Box>
             <Flex gap="4" alignItems="center" flexWrap="wrap">
-              <LinkButton href={site.whatsapp.url} icon={<MessageCircle aria-hidden="true" />} fontWeight="600">
+              <LinkButton href={whatsappUrl ?? site.whatsapp.url} icon={<MessageCircle aria-hidden="true" />} fontWeight="600">
                 WhatsApp us to join
               </LinkButton>
               <LinkButton href={`#${formId}`} variant="link" fontSize="0.9375rem" fontWeight="600">

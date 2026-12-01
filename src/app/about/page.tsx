@@ -10,6 +10,7 @@ import { Squiggle } from "@/components/home/Squiggle";
 import { RoundBadge } from "@/components/about/RoundBadge";
 import { pageMetadata } from "@/lib/metadata";
 import { ChA, ChLi, ChOl, ChUl } from "@/components/primitives";
+import { photo, withCraft } from "@/lib/cms/pages";
 
 export const metadata = pageMetadata({
   title: "About us",
@@ -33,7 +34,7 @@ function Hero() {
         <Grid mt={{ base: "6", md: "10" }} templateColumns={{ base: "1fr", md: "minmax(0, 570fr) minmax(0, 574fr)" }} gap={{ base: "8", md: "10", lg: "14" }} alignItems="start">
           <Box position="relative" order={{ base: 1, md: 0 }}>
             <Box position="relative" aspectRatio={{ base: "4 / 3", md: "570 / 602" }} borderRadius="10px" overflow="hidden" bg="bg.tint">
-              <Img slot="about.hero-tent" priority sizes="(min-width: 768px) 570px, 100vw" />
+              <Img slot={photo("about.hero-tent")} priority sizes="(min-width: 768px) 570px, 100vw" />
             </Box>
             <Box position="absolute" top="-28px" right="-52px" zIndex="1" display={{ base: "none", md: "block" }} css={{ "& > div": { boxShadow: "0 4px 6px rgba(0,0,0,0.12)" } }}>
               <RoundBadge text="· Disciples · Making disciples " size={104} markSize={28} />
@@ -51,7 +52,7 @@ function Hero() {
               {about.intro}
             </Text>
             <Box position="relative" w="full" maxW="396px" aspectRatio="396 / 246" borderRadius="16px" overflow="hidden" bg="bg.tint" display={{ base: "none", md: "block" }}>
-              <Img slot="ministries.hero" sizes="396px" />
+              <Img slot={photo("ministries.hero")} sizes="396px" />
             </Box>
           </Stack>
         </Grid>
@@ -72,7 +73,7 @@ function MissionVision() {
       <Container {...container}>
         <Grid templateColumns={{ base: "1fr", md: "minmax(0, 450px) minmax(0, 1fr)" }} gap={{ base: "12", md: "12", lg: "70px" }} alignItems="center">
           <Box position="relative" w="full" maxW={{ base: "340px", md: "416px" }} aspectRatio="416 / 503" borderTopRadius="full" overflow="hidden" bg="night.900">
-            <Img slot="nextsteps.hero" sizes="(min-width: 768px) 416px, 340px" />
+            <Img slot={photo("nextsteps.hero")} sizes="(min-width: 768px) 416px, 340px" />
           </Box>
 
           <Stack gap="4">
@@ -287,7 +288,7 @@ function TTrack() {
 function ImageBand() {
   return (
     <Box position="relative" h={{ base: "280px", md: "460px", lg: "640px" }} overflow="hidden" bg="night.900">
-      <Img slot="visit.expect" sizes="100vw" decorative />
+      <Img slot={photo("visit.expect")} sizes="100vw" decorative />
     </Box>
   );
 }
@@ -439,7 +440,8 @@ function Explore() {
   );
 }
 
-export default function AboutPage() {
+export default async function AboutPage() {
+  await withCraft("site", "pagePhotos", "about");
   return (
     <>
       <Hero />

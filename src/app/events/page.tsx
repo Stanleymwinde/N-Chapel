@@ -6,6 +6,7 @@ import { pageMetadata } from "@/lib/metadata";
 import { NextStepBand } from "@/components/NextStepBand";
 import { EventCalendar } from "@/components/c/EventCalendar";
 import { Breadcrumbs } from "@/components/layout/Breadcrumbs";
+import { withCraft } from "@/lib/cms/pages";
 
 export const metadata = pageMetadata({
   title: "What's on",
@@ -17,6 +18,7 @@ export const metadata = pageMetadata({
 export const revalidate = 3600;
 
 export default async function EventsPage() {
+  await withCraft("site", "pagePhotos");
   const publishedEvents = await getPublishedEvents();
   // The browser re-reads today as well, so a cached page can't show an ended event as upcoming.
   const today = nairobiToday();

@@ -9,6 +9,7 @@ import { Img } from "@/components/Img";
 import { Squiggle } from "@/components/home/Squiggle";
 import { pageMetadata } from "@/lib/metadata";
 import { ChA, ChDetails, ChSummary, ChTable, ChTbody, ChTd, ChTh, ChThead, ChTr, ChUl } from "@/components/primitives";
+import { withCraft } from "@/lib/cms/pages";
 
 export const metadata = pageMetadata({
   title: "Our Financials",
@@ -519,7 +520,8 @@ function Reports() {
   );
 }
 
-export default function FinancialsPage() {
+export default async function FinancialsPage() {
+  await withCraft("site", "pagePhotos", "financials");
   return (
     <>
       <Hero />

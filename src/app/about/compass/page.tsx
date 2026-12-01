@@ -8,6 +8,7 @@ import { Img } from "@/components/Img";
 import { Squiggle } from "@/components/home/Squiggle";
 import { pageMetadata } from "@/lib/metadata";
 import { ChA, ChLi, ChOl, ChUl } from "@/components/primitives";
+import { photo, withCraft } from "@/lib/cms/pages";
 
 export const metadata = pageMetadata({
   title: "Our Compass",
@@ -47,7 +48,7 @@ function Hero() {
             </Text>
           </Stack>
           <Box position="relative" aspectRatio="505 / 316" borderRadius="16px" overflow="hidden" bg="bg.tint">
-            <Img slot="compass.hero" priority sizes="(min-width: 768px) 505px, 100vw" />
+            <Img slot={photo("compass.hero")} priority sizes="(min-width: 768px) 505px, 100vw" />
           </Box>
         </Grid>
       </Container>
@@ -189,6 +190,7 @@ function Area({ a }: { a: CompassArea }) {
 }
 
 export default async function CompassPage() {
+  await withCraft("site", "pagePhotos", "compass");
   const doc = await getPublicationBySlug(compass.publication);
   return (
     <>

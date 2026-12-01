@@ -9,11 +9,16 @@ import type { FormDefinition, Group, GroupAudience } from "./types";
 
 /** eGroup zones / areas. TODO: the church to supply the list of zones. */
 export const groupAreas: string[] = [];
-export const groupAreasTodo = "[TODO: list the eGroup zones/areas across Nairobi]";
+/** Page text that Craft can replace (kept in one object so it can be updated in place). */
+export const groupsText = {
+  intro: "Life is better together. Find a group where you can belong, grow and serve.",
+  areasTodo: "[TODO: list the eGroup zones/areas across Nairobi]",
+};
+export const groupAreasTodo = groupsText.areasTodo;
 
 export const groupAudiences: GroupAudience[] = ["Everyone", "Women", "Men", "Young adults", "Support"];
 
-export const groupsIntro = "Life is better together. Find a group where you can belong, grow and serve.";
+export const groupsIntro = groupsText.intro;
 
 /** Aside beside the "Join a group" form. */
 export const joinGroupAside = {

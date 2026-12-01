@@ -13,6 +13,7 @@ import { Img } from "@/components/Img";
 import { ContactTabs } from "@/components/contact/ContactTabs";
 import { pageMetadata } from "@/lib/metadata";
 import { ChA } from "@/components/primitives";
+import { photo, withCraft } from "@/lib/cms/pages";
 
 export const metadata = pageMetadata({
   title: "Contact us",
@@ -64,7 +65,8 @@ function InfoRow({ icon, label, children }: { icon: React.ReactNode; label: stri
 
 const linkStyle = { textDecoration: "underline", textUnderlineOffset: "0.2em", display: "inline-flex", alignItems: "center", minH: "44px" } as const;
 
-export default function ContactPage() {
+export default async function ContactPage() {
+  await withCraft("site", "pagePhotos", "contact", "prayer", "newHere", "visit");
   return (
     <>
       <JsonLd data={churchJsonLd()} />
@@ -198,7 +200,7 @@ export default function ContactPage() {
             <Box position="relative" minH={{ base: "260px", md: "auto" }} overflow="hidden" bg="bg.muted">
               {/* Figma crops the map to its centre-right, around the church pin */}
               <Box position="absolute" left="-38.57%" top="-15%" w="142.86%" h="125%">
-                <Img slot="contact.map" sizes="(min-width: 768px) 1060px, 140vw" />
+                <Img slot={photo("contact.map")} sizes="(min-width: 768px) 1060px, 140vw" />
               </Box>
             </Box>
           </Grid>

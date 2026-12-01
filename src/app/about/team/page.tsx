@@ -10,6 +10,7 @@ import { FeaturedTeamCard, LeaderCard, TeamCard } from "@/components/about/TeamC
 import { TeamFilter } from "@/components/about/TeamFilter";
 import { pageMetadata } from "@/lib/metadata";
 import { ChLi, ChUl } from "@/components/primitives";
+import { photo, withCraft } from "@/lib/cms/pages";
 
 export const metadata = pageMetadata({
   title: "Our team",
@@ -54,7 +55,7 @@ function Hero({ total }: { total: number }) {
           </Stack>
           {/* Figma shows this photo mirrored */}
           <Box position="relative" aspectRatio="695 / 391" borderRadius="12px" overflow="hidden" bg="bg.tint" transform="scaleX(-1)">
-            <Img slot="team.hero-group" priority sizes="(min-width: 768px) 695px, 100vw" />
+            <Img slot={photo("team.hero-group")} priority sizes="(min-width: 768px) 695px, 100vw" />
           </Box>
         </Grid>
       </Container>
@@ -133,6 +134,7 @@ function OfficeBearers({ members }: { members: TeamMember[] }) {
 }
 
 export default async function TeamPage() {
+  await withCraft("site", "pagePhotos", "teamPage");
   const data = await getTeam();
   const [leadership, ...groups] = data.groups;
   const total = data.groups.reduce((n, g) => n + g.members.length, 0);

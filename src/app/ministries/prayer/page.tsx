@@ -12,10 +12,12 @@ import { MinistryHero } from "@/components/ministries/MinistryHero";
 import { MoreMinistries } from "@/components/ministries/MoreMinistries";
 import { MSection, RuleList, ScriptureQuote } from "@/components/b/MinistryBlocks";
 import { ChDd, ChDt } from "@/components/primitives";
+import { withCraft } from "@/lib/cms/pages";
 
 export const metadata = pageMetadata({ title: m.meta.title, description: m.meta.description, path: m.href });
 
 export default async function PrayerPage() {
+  await withCraft("site", "pagePhotos", "prayer", "ministries");
   const fasting = upcoming((await getEventEntries()).filter((e) => e.ministry === m.href || /fasting/i.test(e.title)))[0];
   return (
     <>

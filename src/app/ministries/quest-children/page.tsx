@@ -14,10 +14,12 @@ import { MoreMinistries } from "@/components/ministries/MoreMinistries";
 import { AgeGroupTable } from "@/components/b/AgeGroupTable";
 import { AcronymList, BulletList, Callout, MSection, RuleList, ScriptureQuote, SplitFeature } from "@/components/b/MinistryBlocks";
 import { ChBlockquote, ChFigure, ChSpan } from "@/components/primitives";
+import { photo, withCraft } from "@/lib/cms/pages";
 
 export const metadata = pageMetadata({ title: m.meta.title, description: m.meta.description, path: m.href });
 
 export default async function QuestPage() {
+  await withCraft("site", "pagePhotos", "quest", "ministries");
   const camps = upcoming((await getEventEntries()).filter((e) => e.ministry === m.href));
   return (
     <>
@@ -121,7 +123,7 @@ export default async function QuestPage() {
         <Grid templateColumns={{ base: "1fr", lg: "648px minmax(0, 1fr)" }} gap="8" alignItems="stretch">
           <AgeGroupTable groups={m.ageGroups} caption="Quest classes by age" />
           <Box position="relative" minH={{ base: "260px", lg: "372px" }} borderRadius="16px" overflow="hidden" bg="bg.tint">
-            <Img slot="quest.ages" sizes="(min-width: 1024px) 520px, 100vw" />
+            <Img slot={photo("quest.ages")} sizes="(min-width: 1024px) 520px, 100vw" />
           </Box>
         </Grid>
       </MSection>

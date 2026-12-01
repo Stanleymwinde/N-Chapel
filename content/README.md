@@ -4,30 +4,41 @@ All the words on the site live in this folder as typed TypeScript files. To add 
 
 ## Content edited in Craft CMS
 
-The content that changes often is edited in Craft CMS at https://cms.nairobichapelngongroad.org/admin (project `../cms-nairobi-chapel`) and read through `src/lib/cms`:
+**Everything on the site is edited in Craft CMS** at https://cms.nairobichapelngongroad.org/admin (project `../cms-nairobi-chapel`). The files in this folder are the **fallback**: any field that is empty in Craft (or a whole collection with no entries, or Craft being unreachable) shows the value from these files, so the site never goes blank.
 
 | On the site | In Craft |
 | --- | --- |
-| What's on (`events.ts`) | **Events** |
-| Sermons (`sermons.ts`) | **Sermons** |
-| Blog (`posts.ts`) | **Blog** |
-| Marriage banns (`banns.ts`) | **Weddings** |
-| Publications (`publications.ts`) | **Publications** |
-| Groups (`groups.ts`) | **Groups** |
-| Team members and Office Bearers (`about.ts` → `team`) | **People** |
+| Every page's wording (Home, About, Compass, Financials, What we believe, Contact, Give, New here, Plan your visit, Next steps, Get involved, Serve, Kinara, School of Ministry, LOGOS, the 10 ministries, policies …) | **Entries → Singles**, one per page, with a tab per section |
+| Service times, address, phone, WhatsApp, M-Pesa, socials, podcast links | **Site details** (a Single) |
+| Every photo in the image library | **Photo library** (a Single, grouped by area). Replacing a photo changes it everywhere it's used. |
+| What's on | **Events** |
+| Sermons | **Sermons** |
+| Blog | **Blog** |
+| Marriage banns | **Weddings** |
+| Publications | **Publications** |
+| Groups | **Groups** |
+| Team members and Office Bearers | **People** (group titles and intros: *Our team (page text)*) |
+| Resource Library | **Series**, **Prayer & Fasting Seasons**, **Resource Library** |
 
-For each of these, **as soon as Craft has one entry, Craft's list replaces the file's list**, so move a whole collection at once. Until then, or if Craft can't be reached, the file here is used. Pages pick up Craft changes within 5 minutes (`CRAFT_REVALIDATE`), or straight away when Craft calls `/api/revalidate?secret=…`. Settings are in `.env.example`.
+How it fits together:
+
+- `src/lib/cms/index.ts` reads the collections; `src/lib/cms/pages.ts` reads the page Singles and the library; `src/lib/craft/client.ts` talks to Craft.
+- Pages pick up Craft changes within 5 minutes (`CRAFT_REVALIDATE`), or straight away when Craft calls `/api/revalidate?secret=…`. Settings are in `.env.example`.
+- **The page Singles are generated from this folder.** If you change the *shape* of a page here (add a section, rename a key), run `pnpm craft:export`, then apply the CMS migrations again (`m261201_000000_site_content` adds new fields; `m261201_000001_import_content` fills empty ones without overwriting anything staff edited).
+- Brand files (logos, M-Pesa mark), form definitions and the menu structure stay in code.
 
 Notes for editors in Craft:
 
-- **Events:** *Event Status* is Dated, Ongoing (every week) or Date to be announced. *Details* takes paragraphs separated by a blank line. *Link Label* + *Link URL* are the card's button; leave the URL empty while it isn't known. Disabled entries don't show.
-- **Sermons:** paste the YouTube link into *Video URL*. Newest *Sermon Date* shows on the home page.
-- **Blog:** the *Body* editor maps to the post layout: Heading 2/3 = section heading; Quote = pull quote, with a last line starting “—” as its reference; a fully bold paragraph = the emphasised line; Heading 4 (e.g. “Prayer”) followed by paragraphs = the closing prayer. *Post Date* is the published date.
-- **People:** *Team* chooses the section (Leadership, Adults, Next Gen, Missions, Worship, Support, Office Bearers). Within a team, people show in *Post Date* order, oldest first, so give the senior pastor the earliest date. Group titles and intros stay in `about.ts`.
-- **Groups:** the *Items* field holds the extra details (title + text). A *Link* sends people to a page instead of the join form.
-- **Publications:** upload the PDF to *Document*; its size is shown automatically. *Post Date* is the publish date.
+- **Lists** (tables) and **repeating blocks** keep their order; drag rows to reorder.
+- **Events:** *Event Status* is Dated, Ongoing (every week) or Date to be announced. *Details* takes paragraphs separated by a blank line. *Link Label* + *Link URL* are the card's button. Disabled entries don't show.
+- **Sermons:** paste the YouTube link into *Video URL*. The newest *Sermon Date* shows on the home page.
+- **Blog:** *Body* maps to the post layout: Heading 2/3 = section heading; Quote = pull quote, with a last line starting “—” as its reference; a fully bold paragraph = the emphasised line; Heading 4 (e.g. “Prayer”) followed by paragraphs = the closing prayer. *Post Date* is the published date; **1 January 2000 means “date not confirmed yet”**.
+- **People** and **Groups** show in *Post Date* order, oldest first.
+- **Resources:** *Week* can be a number or a label such as “5B”; *Discussion questions*, *Materials* and *Steps* take one item per line.
 
-The rest of this folder (page wording, ministries, the Resource Library, site details) is still edited here.
+The rest of this guide describes the fallback files.
+
+---
 
 **Two rules for everything here:**
 

@@ -10,6 +10,7 @@ import { Img } from "@/components/Img";
 import { RichText } from "@/components/RichText";
 import { enter, FormCard, infoLabel, sectionHeading, SmallCrumbs, Swooshed, WelcomeRibbons, Wrap } from "@/components/new-here/NewHereParts";
 import { ChA, ChLi, ChUl } from "@/components/primitives";
+import { photo, withCraft } from "@/lib/cms/pages";
 
 export const metadata = pageMetadata({
   title: "Plan your visit",
@@ -33,7 +34,8 @@ function Head({ id, title, text, textW }: { id: string; title: string; text: str
 /** Small pill buttons inside cards (Figma: 18 × 10 padding, 14px label). */
 const smallButton = { px: "18px", py: "10px", minH: "0", fontSize: "0.875rem" } as const;
 
-export default function PlanYourVisitPage() {
+export default async function PlanYourVisitPage() {
+  await withCraft("site", "pagePhotos", "visit");
   return (
     <>
       {/* 1. Welcome: centred title, photograph beside the two service times */}
@@ -58,7 +60,7 @@ export default function PlanYourVisitPage() {
 
           <Grid id="times" scrollMarginTop="96px" templateColumns={{ base: "minmax(0, 1fr)", lg: "minmax(0, 592px) minmax(0, 1fr)" }} gap={{ base: "8", lg: "12" }} alignItems="center" css={enter(120)}>
             <Box position="relative" aspectRatio="592 / 328" borderRadius="12px" overflow="hidden" bg="bg.muted">
-              <Img slot="visit.expect" priority sizes="(min-width: 1024px) 592px, 100vw" />
+              <Img slot={photo("visit.expect")} priority sizes="(min-width: 1024px) 592px, 100vw" />
             </Box>
             <Stack gap="18px">
               <Heading as="h2" fontFamily="heading" fontWeight="600" fontSize={{ base: "1.75rem", md: "2.25rem" }} lineHeight="1.15" letterSpacing="-0.01em" textWrap="balance">
@@ -166,7 +168,7 @@ export default function PlanYourVisitPage() {
               _hover={{ transform: "translateY(-2px)" }}
               _focusVisible={{ outline: "3px solid", outlineColor: "brand.solid", outlineOffset: "3px" }}
             >
-              <Img slot="newhere.visit-map" sizes="(min-width: 1024px) 648px, 100vw" />
+              <Img slot={photo("newhere.visit-map")} sizes="(min-width: 1024px) 648px, 100vw" />
               <span className="sr-only"> Open in Google Maps (opens in a new tab)</span>
             </ChA>
           </Grid>
@@ -319,7 +321,7 @@ export default function PlanYourVisitPage() {
             </Box>
             <Stack gap="14px" alignItems="flex-start">
               <Box position="relative" w="full" aspectRatio="608 / 338" borderRadius="12px" overflow="hidden" bg="bg.muted">
-                <Img slot="newhere.visit-worship" sizes="(min-width: 1024px) 608px, 100vw" />
+                <Img slot={photo("newhere.visit-worship")} sizes="(min-width: 1024px) 608px, 100vw" />
               </Box>
               <Text fontSize="0.9375rem" color="fg.muted">
                 Still wondering about something? We&apos;re happy to help.

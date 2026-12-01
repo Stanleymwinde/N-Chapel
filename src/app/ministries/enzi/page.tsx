@@ -12,6 +12,7 @@ import { MoreMinistries } from "@/components/ministries/MoreMinistries";
 import { PublicationCover } from "@/components/publications/PublicationCover";
 import { BulletList, MSection, ScriptureQuote } from "@/components/b/MinistryBlocks";
 import { ChA } from "@/components/primitives";
+import { withCraft } from "@/lib/cms/pages";
 
 export const metadata = pageMetadata({ title: m.meta.title, description: m.meta.description, path: m.href });
 
@@ -25,6 +26,7 @@ function IconDisc({ name, dark }: { name: Parameters<typeof Icon>[0]["name"]; da
 }
 
 export default async function EnziPage() {
+  await withCraft("site", "pagePhotos", "enzi", "ministries");
   const pub = await getPublicationBySlug("enzi-disability-ministry");
   const volunteerText = encodeURIComponent("Hello, my name is ______. 2Q (Enzi Volunteer)");
 

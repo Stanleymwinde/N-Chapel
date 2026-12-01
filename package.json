@@ -10,7 +10,8 @@
     "typegen": "chakra typegen src/theme/index.ts",
     "postinstall": "chakra typegen src/theme/index.ts",
     "typecheck": "tsc --noEmit",
-    "placeholders": "node scripts/generate-placeholders.mjs"
+    "placeholders": "node scripts/generate-placeholders.mjs",
+    "craft:export": "tsx scripts/craft/export-content.ts"
   },
   "dependencies": {
     "@chakra-ui/react": "^3.38.0",
@@ -29,6 +30,7 @@
     "@types/react-dom": "^19",
     "eslint": "^9",
     "eslint-config-next": "16.4.6",
+    "tsx": "4.20.6",
     "typescript": "^5"
   },
   "packageManager": "pnpm@12.18.0"

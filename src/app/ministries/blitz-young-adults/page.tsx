@@ -5,10 +5,12 @@ import { MinistryClosing } from "@/components/ministries/MinistryClosing";
 import { MinistryHero } from "@/components/ministries/MinistryHero";
 import { MoreMinistries } from "@/components/ministries/MoreMinistries";
 import { BulletList, MSection, RuleList } from "@/components/b/MinistryBlocks";
+import { withCraft } from "@/lib/cms/pages";
 
 export const metadata = pageMetadata({ title: m.meta.title, description: m.meta.description, path: m.href });
 
-export default function BlitzPage() {
+export default async function BlitzPage() {
+  await withCraft("site", "pagePhotos", "blitz", "ministries");
   return (
     <>
       <MinistryHero

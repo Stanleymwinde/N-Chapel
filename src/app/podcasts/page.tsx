@@ -8,6 +8,7 @@ import { PLATFORM_MARKS } from "@/components/BrandMarks";
 import { Breadcrumbs } from "@/components/layout/Breadcrumbs";
 import { MinistryClosing } from "@/components/ministries/MinistryClosing";
 import { ChA, ChDetails, ChSummary } from "@/components/primitives";
+import { withCraft } from "@/lib/cms/pages";
 
 export const metadata = pageMetadata({
   title: "Podcast",
@@ -140,6 +141,7 @@ function Platforms({ tone }: { tone: "dark" | "light" }) {
 }
 
 export default async function PodcastPage() {
+  await withCraft("site", "pagePhotos");
   const episodes = await getPodcastEpisodes();
   const latest = episodes[0];
   const series = groupBySeries(episodes);

@@ -24,6 +24,7 @@ import { StepTiles } from "@/components/home/StepTiles";
 import { ScrollRow } from "@/components/home/ScrollRow";
 import { Section } from "@/components/layout/Section";
 import { ChA, ChBlockquote, ChFigcaption, ChFigure } from "@/components/primitives";
+import { photo, withCraft } from "@/lib/cms/pages";
 
 export const metadata = {
   ...pageMetadata({ title: home.meta.title, description: home.meta.description, path: "/" }),
@@ -50,7 +51,7 @@ function Hero() {
       alignItems="center"
     >
       <Box position="absolute" inset="0" aria-hidden="true">
-        <Img slot="home.hero" priority decorative sizes="(orientation: portrait) 330vw, 100vw" />
+        <Img slot={photo("home.hero")} priority decorative sizes="(orientation: portrait) 330vw, 100vw" />
       </Box>
       {hero.video && <HeroVideo {...hero.video} />}
       {/* Figma scrim: 45% → 70% ink, top to bottom */}
@@ -195,7 +196,7 @@ function Mission() {
   return (
     <Box as="section" aria-labelledby="mission-heading" position="relative" bg="night.900" color="fg.inverted" overflow="hidden">
       <Box position="absolute" inset="0" aria-hidden="true">
-        <Img slot="visit.expect" decorative sizes="(orientation: portrait) 160vw, 100vw" />
+        <Img slot={photo("visit.expect")} decorative sizes="(orientation: portrait) 160vw, 100vw" />
       </Box>
       <Box position="absolute" inset="0" bgGradient="to-r" gradientFrom="rgba(20, 15, 26, 0.8)" gradientTo="rgba(20, 15, 26, 0.3)" aria-hidden="true" />
       <Container {...container} position="relative" minH={{ md: "500px" }} display="flex" alignItems="center" py={{ base: "20", md: "16" }}>
@@ -431,7 +432,8 @@ function Give() {
   );
 }
 
-export default function Home() {
+export default async function Home() {
+  await withCraft("site", "pagePhotos", "home");
   return (
     <>
       <JsonLd data={churchJsonLd()} />

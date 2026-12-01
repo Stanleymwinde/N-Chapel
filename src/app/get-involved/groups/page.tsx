@@ -1,5 +1,5 @@
 import { Box, Grid, Heading, Stack, Text } from "@chakra-ui/react";
-import { groupAreas, groupAreasTodo, groupAudiences, groupsIntro, joinGroupAside, makeJoinGroupForm } from "@content/groups";
+import { groupAreas, groupAudiences, groupsText, joinGroupAside, makeJoinGroupForm } from "@content/groups";
 import { getGroups } from "@/lib/cms";
 import { pageMetadata } from "@/lib/metadata";
 import { LinkButton } from "@/components/Button";
@@ -9,6 +9,7 @@ import { GroupFinder } from "@/components/d/GroupFinder";
 import { FormWithAside } from "@/components/get-involved/GetInvolvedParts";
 import { LightHero } from "@/components/layout/LightHero";
 import { Section } from "@/components/layout/Section";
+import { photo, withCraft } from "@/lib/cms/pages";
 
 export const metadata = pageMetadata({
   title: "Find a group",
@@ -19,6 +20,7 @@ export const metadata = pageMetadata({
 
 
 export default async function GroupsPage() {
+  await withCraft("site", "pagePhotos", "groupsPage");
   const groups = await getGroups();
   const egroups = groups.find((g) => g.slug === "egroups");
   const joinGroupForm = makeJoinGroupForm(groups);
@@ -26,8 +28,8 @@ export default async function GroupsPage() {
     <>
       <LightHero
         title="Find a group"
-        intro={groupsIntro}
-        image="groups.egroups"
+        intro={groupsText.intro}
+        image={photo("groups.egroups")}
         media={{ width: 722, height: 401, bleed: 74 }}
         breadcrumbs={[{ label: "Get involved", href: "/get-involved" }, { label: "Find a group" }]}
         actions={
@@ -39,7 +41,7 @@ export default async function GroupsPage() {
       />
 
       <Section id="finder" title="Groups for every season of life" intro="Choose who the group is for, then pick one and tell us you’d like to join.">
-        <GroupFinder groups={groups} audiences={groupAudiences} areas={groupAreas} areasTodo={groupAreasTodo} joinMode="form" />
+        <GroupFinder groups={groups} audiences={groupAudiences} areas={groupAreas} areasTodo={groupsText.areasTodo} joinMode="form" />
       </Section>
 
       {egroups?.details && (

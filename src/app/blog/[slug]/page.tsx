@@ -20,17 +20,20 @@ import { PostBody, postSections } from "@/components/blog/PostBody";
 import { PostContents } from "@/components/blog/PostContents";
 import { ReadingProgress } from "@/components/blog/ReadingProgress";
 import { ChA, ChLi, ChOl, ChSpan, ChTime, ChUl } from "@/components/primitives";
+import { withCraft } from "@/lib/cms/pages";
 
 /** Posts added in Craft after the build get their page on first visit. */
 export const dynamicParams = true;
 
 export async function generateStaticParams() {
+  await withCraft("library");
   return (await getPosts()).map((p) => ({ slug: p.slug }));
 }
 
 const find = async (slug: string) => (await getPosts()).find((p) => p.slug === slug);
 
 export async function generateMetadata({ params }: PageProps<"/blog/[slug]">): Promise<Metadata> {
+  await withCraft("library");
   const { slug } = await params;
   const post = await find(slug);
   if (!post) return {};
@@ -234,6 +237,7 @@ function AuthorRow({ post, path, boxed }: { post: Post; path: string; boxed: boo
 }
 
 export default async function BlogPostPage({ params }: PageProps<"/blog/[slug]">) {
+  await withCraft("library", "site", "pagePhotos");
   const { slug } = await params;
   const all = await getPosts();
   const post = all.find((p) => p.slug === slug);

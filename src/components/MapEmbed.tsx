@@ -10,13 +10,13 @@ import { LinkButton } from "./Button";
  * Click-to-load map: nothing heavy is downloaded until the visitor asks,
  * which saves mobile data. "Open in Google Maps" is always available.
  */
-export function MapEmbed({ title = `Map showing ${site.name}` }: { title?: string }) {
+export function MapEmbed({ title = `Map showing ${site.name}`, embedUrl = site.mapEmbedUrl, mapUrl = site.mapUrl }: { title?: string; embedUrl?: string; mapUrl?: string }) {
   const [loaded, setLoaded] = useState(false);
   return (
     <Stack gap="3">
       <AspectRatio ratio={{ base: 4 / 3, md: 16 / 9 }} borderRadius="lg" overflow="hidden" bg="bg.tint" borderWidth="1px" borderColor="border">
         {loaded ? (
-          <iframe src={site.mapEmbedUrl} title={title} loading="lazy" referrerPolicy="no-referrer-when-downgrade" style={{ border: 0 }} allowFullScreen />
+          <iframe src={embedUrl} title={title} loading="lazy" referrerPolicy="no-referrer-when-downgrade" style={{ border: 0 }} allowFullScreen />
         ) : (
           <Box display="flex" flexDirection="column" alignItems="center" justifyContent="center" gap="4" p="6" textAlign="center">
             <Box color="brand.fg" aria-hidden="true">
@@ -32,7 +32,7 @@ export function MapEmbed({ title = `Map showing ${site.name}` }: { title?: strin
         )}
       </AspectRatio>
       <HStack gap="3" flexWrap="wrap">
-        <LinkButton href={site.mapUrl} variant="primary">
+        <LinkButton href={mapUrl} variant="primary">
           Open in Google Maps
         </LinkButton>
       </HStack>

@@ -9,10 +9,12 @@ import { MinistryClosing } from "@/components/ministries/MinistryClosing";
 import { MinistryHero } from "@/components/ministries/MinistryHero";
 import { MoreMinistries } from "@/components/ministries/MoreMinistries";
 import { AcronymList, MSection, SplitFeature } from "@/components/b/MinistryBlocks";
+import { photo, withCraft } from "@/lib/cms/pages";
 
 export const metadata = pageMetadata({ title: m.meta.title, description: m.meta.description, path: m.href });
 
 export default async function NextGenPage() {
+  await withCraft("site", "pagePhotos", "nextGen", "ministries");
   const moran = upcoming(await getEventEntries()).find((e) => /moran/i.test(e.title));
   const tones = ["white", "warm", "white"] as const;
   return (
@@ -54,7 +56,7 @@ export default async function NextGenPage() {
             title="BLITZ 5:16 young adults"
             summary="College students and early-career young people building a deeper relationship with God."
             href="/ministries/blitz-young-adults"
-            image="blitz.hero"
+            image={photo("blitz.hero")}
             who="Ages 19–26"
             when="Sundays 11:30 AM"
             cta="Explore BLITZ 5:16"

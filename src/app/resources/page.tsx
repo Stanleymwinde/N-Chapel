@@ -1,5 +1,6 @@
 import { pageMetadata } from "@/lib/metadata";
 import { LibraryPage } from "@/components/library/SectionPage";
+import { withCraft } from "@/lib/cms/pages";
 
 export const metadata = pageMetadata({
   title: "Resource Library",
@@ -11,6 +12,7 @@ export const metadata = pageMetadata({
 /** "This week" is worked out from today's date, so re-render daily */
 export const revalidate = 86400;
 
-export default function ResourcesPage() {
+export default async function ResourcesPage() {
+  await withCraft("library", "site", "pagePhotos");
   return <LibraryPage />;
 }

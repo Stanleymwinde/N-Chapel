@@ -48,8 +48,22 @@ function fromCraftKey(key: string): MediaItem {
   };
 }
 
+/** Photos replaced in Craft's "Photo library" (filled on the server by withCraft). */
+// Kept on globalThis so the server's two module copies (server components, and the server
+// render of browser components) share it; the browser gets it from window.__craftMedia.
+const overrides: Map<string, string> = ((globalThis as unknown as { __craftMediaStore?: Map<string, string> }).__craftMediaStore ??= new Map());
+export function setMediaOverride(key: string, craftKey: string) {
+  overrides.set(key, craftKey);
+}
+/** All replaced photos, so the layout can hand them to the browser (see CraftMedia in layout.tsx). */
+export const mediaOverrides = () => Object.fromEntries(overrides);
+const browserOverrides = () =>
+  typeof window !== "undefined" ? ((window as unknown as { __craftMedia?: Record<string, string> }).__craftMedia ?? {}) : {};
+
 export function getMedia(key: string): MediaItem {
   if (key.startsWith(CRAFT_PREFIX)) return fromCraftKey(key);
+  const override = overrides.get(key) ?? browserOverrides()[key];
+  if (override) return { ...fromCraftKey(override), key, focus: byKey.get(key)?.focus };
   const item = byKey.get(key);
   if (!item) {
     throw new Error(`Unknown media slot "${key}". Add it in scripts/generate-placeholders.mjs and run pnpm placeholders.`);

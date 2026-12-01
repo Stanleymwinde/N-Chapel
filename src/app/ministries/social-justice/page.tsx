@@ -6,10 +6,12 @@ import { MinistryClosing } from "@/components/ministries/MinistryClosing";
 import { MinistryHero } from "@/components/ministries/MinistryHero";
 import { MoreMinistries } from "@/components/ministries/MoreMinistries";
 import { BulletList, MSection, SplitFeature } from "@/components/b/MinistryBlocks";
+import { withCraft } from "@/lib/cms/pages";
 
 export const metadata = pageMetadata({ title: m.meta.title, description: m.meta.description, path: m.href });
 
-export default function SocialJusticePage() {
+export default async function SocialJusticePage() {
+  await withCraft("site", "pagePhotos", "socialJustice", "ministries");
   return (
     <>
       <MinistryHero

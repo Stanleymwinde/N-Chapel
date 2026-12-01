@@ -7,11 +7,13 @@ import { Toaster } from "@/components/ui/toaster";
 import { SiteHeader } from "@/components/layout/SiteHeader";
 import { buildMainNav } from "@content/navigation";
 import { getPosts, getPublications } from "@/lib/cms";
+import { withCraft } from "@/lib/cms/pages";
 import { SiteFooter } from "@/components/layout/SiteFooter";
 import { WhatsAppButton } from "@/components/layout/WhatsAppButton";
 import { SkipLink } from "@/components/layout/SkipLink";
 import { ScrollReveal } from "@/components/layout/ScrollReveal";
 import { site } from "@content/site";
+import { mediaOverrides } from "@content/media";
 import "./motion.css";
 
 /** Geometric heading face (in the spirit of the LIFE Church benchmark). */
@@ -49,13 +51,16 @@ export const viewport: Viewport = {
 export const revalidate = 300;
 
 export default async function RootLayout({ children }: LayoutProps<"/">) {
+  await withCraft("site", "pagePhotos");
   const mainNav = buildMainNav(await getPosts(), await getPublications());
   return (
     <html lang="en-KE" className={`${jost.variable} ${jakarta.variable}`} data-scroll-behavior="smooth" suppressHydrationWarning>
       <body>
         <Provider>
+          {/* Photos replaced in Craft, for components drawn in the browser (read by getMedia) */}
+          <script dangerouslySetInnerHTML={{ __html: `window.__craftMedia=${JSON.stringify(mediaOverrides()).replace(/</g, "\\u003c")}` }} />
           <SkipLink />
-          <SiteHeader nav={mainNav} />
+          <SiteHeader nav={mainNav} info={{ serviceTimesShort: site.serviceTimesShort, mapUrl: site.mapUrl }} />
           <Box as="main" id="main">
             {/* Route changes animate the page body (see motion.css); the header and footer stay still */}
             <ViewTransition default="page">{children}</ViewTransition>

@@ -9,6 +9,7 @@ import { NextStepBand } from "../NextStepBand";
 import { LibraryHero } from "./LibraryHero";
 import { ThisWeek } from "./ThisWeek";
 import { ResourceHub } from "./ResourceHub";
+import { photo } from "@/lib/cms/pages";
 
 /** The closing band on every Resource Library page (Figma "Next step") */
 export const LIBRARY_CTA: { title: string; text: string; primary: Link; secondary: Link } = {
@@ -45,7 +46,7 @@ export function LibraryPage({ section }: { section?: SectionKey }) {
       <LibraryHero
         split
         crumbs={s ? [{ label: "Resource Library", href: "/resources" }, { label: s.title }] : [{ label: "Resource Library" }]}
-        image="resources.hero"
+        image={photo("resources.hero")}
         title="Resource Library"
         intro="Bible studies, prayer and fasting guides, family worship and Quest Kids crafts. Read online or download free."
       />

@@ -1,6 +1,6 @@
 import { SimpleGrid } from "@chakra-ui/react";
 import { getInvolved } from "@content/get-involved";
-import { groupAreas, groupAreasTodo, groupAudiences } from "@content/groups";
+import { groupAreas, groupAudiences, groupsText } from "@content/groups";
 import { getGroups } from "@/lib/cms";
 import { pageMetadata } from "@/lib/metadata";
 import { LinkButton } from "@/components/Button";
@@ -9,6 +9,7 @@ import { NextStepBand } from "@/components/NextStepBand";
 import { GroupFinder } from "@/components/d/GroupFinder";
 import { LightHero } from "@/components/layout/LightHero";
 import { Section } from "@/components/layout/Section";
+import { photo, withCraft } from "@/lib/cms/pages";
 
 export const metadata = pageMetadata({
   title: "Get involved",
@@ -18,13 +19,14 @@ export const metadata = pageMetadata({
 });
 
 export default async function GetInvolvedPage() {
+  await withCraft("site", "pagePhotos", "getInvolved", "groupsPage");
   const groups = await getGroups();
   return (
     <>
       <LightHero
         title={getInvolved.title}
         intro={getInvolved.intro}
-        image="getinvolved.hero"
+        image={photo("getinvolved.hero")}
         breadcrumbs={[{ label: "Get involved" }]}
         flushBottom
         actions={
@@ -55,7 +57,7 @@ export default async function GetInvolvedPage() {
         title="Find your community"
         intro="Filter by who the group is for. Every group is open to newcomers."
       >
-        <GroupFinder groups={groups} audiences={groupAudiences} areas={groupAreas} areasTodo={groupAreasTodo} joinMode="page" />
+        <GroupFinder groups={groups} audiences={groupAudiences} areas={groupAreas} areasTodo={groupsText.areasTodo} joinMode="page" />
       </Section>
 
       <NextStepBand

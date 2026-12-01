@@ -13,14 +13,18 @@ import { LibraryHero } from "@/components/library/LibraryHero";
 import { seriesPhoto } from "@content/library/photos";
 import { PdfDownload } from "@/components/share/PdfPreview";
 import { ShareWhatsApp } from "@/components/share/ShareWhatsApp";
+import { withCraft } from "@/lib/cms/pages";
 
-export const dynamicParams = false;
+/** New Craft entries get their page on first visit. */
+export const dynamicParams = true;
 
-export function generateStaticParams() {
+export async function generateStaticParams() {
+  await withCraft("library");
   return series.map((s) => ({ slug: s.slug }));
 }
 
 export async function generateMetadata({ params }: PageProps<"/resources/series/[slug]">): Promise<Metadata> {
+  await withCraft("library");
   const { slug } = await params;
   const s = getSeries(slug);
   if (!s) return {};
@@ -34,6 +38,7 @@ export async function generateMetadata({ params }: PageProps<"/resources/series/
 }
 
 export default async function SeriesPage({ params }: PageProps<"/resources/series/[slug]">) {
+  await withCraft("library", "site", "pagePhotos");
   const { slug } = await params;
   const s = getSeries(slug);
   if (!s) notFound();

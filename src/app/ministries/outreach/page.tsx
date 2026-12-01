@@ -7,10 +7,12 @@ import { MinistryClosing } from "@/components/ministries/MinistryClosing";
 import { MinistryHero } from "@/components/ministries/MinistryHero";
 import { MoreMinistries } from "@/components/ministries/MoreMinistries";
 import { MSection, ScriptureQuote, SplitFeature } from "@/components/b/MinistryBlocks";
+import { withCraft } from "@/lib/cms/pages";
 
 export const metadata = pageMetadata({ title: m.meta.title, description: m.meta.description, path: m.href });
 
-export default function OutreachPage() {
+export default async function OutreachPage() {
+  await withCraft("site", "pagePhotos", "outreach", "ministries");
   return (
     <>
       <MinistryHero

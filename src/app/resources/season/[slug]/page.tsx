@@ -13,14 +13,18 @@ import { NextStepBand } from "@/components/NextStepBand";
 import { LibraryHero } from "@/components/library/LibraryHero";
 import { SeasonView } from "@/components/library/SeasonView";
 import { ShareWhatsApp } from "@/components/share/ShareWhatsApp";
+import { withCraft } from "@/lib/cms/pages";
 
-export const dynamicParams = false;
+/** New Craft entries get their page on first visit. */
+export const dynamicParams = true;
 
-export function generateStaticParams() {
+export async function generateStaticParams() {
+  await withCraft("library");
   return seasons.map((s) => ({ slug: s.slug }));
 }
 
 export async function generateMetadata({ params }: PageProps<"/resources/season/[slug]">): Promise<Metadata> {
+  await withCraft("library");
   const { slug } = await params;
   const s = getSeason(slug);
   if (!s) return {};
@@ -32,6 +36,7 @@ export async function generateMetadata({ params }: PageProps<"/resources/season/
 }
 
 export default async function SeasonPage({ params }: PageProps<"/resources/season/[slug]">) {
+  await withCraft("library", "site", "pagePhotos");
   const { slug } = await params;
   const s = getSeason(slug);
   if (!s) notFound();

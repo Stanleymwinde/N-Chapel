@@ -12,6 +12,7 @@ import { Squiggle } from "@/components/home/Squiggle";
 import { formatLongDate, isExpired } from "@/lib/dates";
 import { pageMetadata } from "@/lib/metadata";
 import { ChUl } from "@/components/primitives";
+import { photo, withCraft } from "@/lib/cms/pages";
 
 export const metadata = pageMetadata({
   title: "Marriage banns",
@@ -55,7 +56,7 @@ function Hero() {
             </Text>
           </Stack>
           <Box position="relative" aspectRatio="614 / 341" borderRadius="10px" overflow="hidden" bg="bg.tint">
-            <Img slot="banns.hero" priority sizes="(min-width: 768px) 614px, 100vw" />
+            <Img slot={photo("banns.hero")} priority sizes="(min-width: 768px) 614px, 100vw" />
           </Box>
         </Grid>
       </Container>
@@ -209,7 +210,8 @@ async function Upcoming() {
   );
 }
 
-export default function MarriageBannsPage() {
+export default async function MarriageBannsPage() {
+  await withCraft("site", "pagePhotos", "bannsPage");
   return (
     <>
       <Hero />

@@ -19,10 +19,13 @@ import { MarkDone } from "@/components/library/MarkDone";
 import { StudyReader } from "@/components/library/StudyReader";
 import { PdfDownload, PdfPreview } from "@/components/share/PdfPreview";
 import { ShareWhatsApp } from "@/components/share/ShareWhatsApp";
+import { photo, withCraft } from "@/lib/cms/pages";
 
-export const dynamicParams = false;
+/** New Craft entries get their page on first visit. */
+export const dynamicParams = true;
 
-export function generateStaticParams() {
+export async function generateStaticParams() {
+  await withCraft("library");
   return resources.map((r) => ({ slug: r.slug }));
 }
 
@@ -34,6 +37,7 @@ function describe(r: Resource) {
 }
 
 export async function generateMetadata({ params }: PageProps<"/resources/[slug]">): Promise<Metadata> {
+  await withCraft("library");
   const { slug } = await params;
   const r = getResource(slug);
   if (!r) return {};
@@ -123,6 +127,7 @@ function CraftCard({ r }: { r: Resource }) {
 }
 
 export default async function ResourcePage({ params }: PageProps<"/resources/[slug]">) {
+  await withCraft("library", "site", "pagePhotos");
   const { slug } = await params;
   const r = getResource(slug);
   if (!r) notFound();
@@ -176,7 +181,7 @@ export default async function ResourcePage({ params }: PageProps<"/resources/[sl
                       {r.summary}
                     </Text>
                   )}
-                  <PdfPreview pdfUrl={r.pdfUrl} title={r.title} fileSize={r.fileSize} image="resources.hero" />
+                  <PdfPreview pdfUrl={r.pdfUrl} title={r.title} fileSize={r.fileSize} image={photo("resources.hero")} />
               </Stack>
             )}
 

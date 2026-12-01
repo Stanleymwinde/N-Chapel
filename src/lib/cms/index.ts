@@ -126,7 +126,8 @@ export const getPosts = cache(async (): Promise<Post[]> => {
     slug: p.slug,
     author: p.authorName ?? "",
     authorRole: str(p.authorRole),
-    publishDate: p.postDate ?? null,
+    // Craft needs a Post Date; 1 Jan 2000 means "not confirmed yet"
+    publishDate: p.postDate && !p.postDate.startsWith("2000-01-01") ? p.postDate : null,
     category: (p.postCategory as PostCategory) || "Devotional",
     scripture: p.scripture ?? "",
     excerpt: p.summary ?? "",
@@ -189,7 +190,7 @@ type CraftGroup = {
 export const getGroups = cache(async (): Promise<Group[]> => {
   const cms = await entries<CraftGroup>("groups", `slug title ... on group_Entry {
     summary groupAudience whenText whereText area image { ${ASSET} } linkLabel linkUrl
-    items { ... on item_Entry { title summary } } }`, "title ASC");
+    items { ... on item_Entry { title summary } } }`, "postDate ASC");
   return list(cms?.map((g): Group => ({
     // the join form preselects a group by its name in this format
     slug: g.title.toLowerCase().replace(/[^a-z]+/g, "-").replace(/^-|-$/g, ""),

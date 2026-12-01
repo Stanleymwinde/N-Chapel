@@ -5,6 +5,7 @@ import { pageMetadata } from "@/lib/metadata";
 import { LinkButton } from "@/components/Button";
 import { Icon } from "@/components/icons";
 import { Ctas, enter, FormCard, Ringed, SplitRow, Swooshed, WelcomeRibbons, Wrap } from "@/components/new-here/NewHereParts";
+import { photo, withCraft } from "@/lib/cms/pages";
 
 export const metadata = pageMetadata({
   title: "New here?",
@@ -22,7 +23,8 @@ const glance = [
 const rowHeading = { fontFamily: "heading", fontWeight: "700", fontSize: { base: "2.25rem", md: "2.75rem" }, lineHeight: "1.1", letterSpacing: "-0.01em" } as const;
 const rowText = { fontSize: "1.0625rem", lineHeight: "1.6", color: "fg.muted" } as const;
 
-export default function NewHerePage() {
+export default async function NewHerePage() {
+  await withCraft("site", "pagePhotos", "newHere", "visit");
   return (
     <>
       {/* Hero: tinted band, title left, the three answers in a card */}
@@ -91,7 +93,7 @@ export default function NewHerePage() {
       {/* Your first visit: copy left, photo right */}
       <Box as="section" aria-labelledby="first-visit" bg="bg.canvas" py={{ base: "16", md: "24" }}>
         <Wrap>
-          <SplitRow image="newhere.hero" imageAlt>
+          <SplitRow image={photo("newhere.hero")} imageAlt>
             <Heading as="h2" id="first-visit" {...rowHeading}>
               Your first visit
             </Heading>
@@ -110,7 +112,7 @@ export default function NewHerePage() {
       {/* Exploring faith: photo left, copy right, on warm */}
       <Box as="section" aria-labelledby="exploring-faith" bg="bg.warm" py={{ base: "16", md: "24" }}>
         <Wrap>
-          <SplitRow image="nextsteps.hero" imageAlt photoFirst>
+          <SplitRow image={photo("nextsteps.hero")} imageAlt photoFirst>
             <Heading as="h2" id="exploring-faith" {...rowHeading}>
               <Swooshed>Exploring faith,</Swooshed>
               <br />

@@ -10,10 +10,12 @@ import { MinistryHero } from "@/components/ministries/MinistryHero";
 import { MoreMinistries } from "@/components/ministries/MoreMinistries";
 import { MSection } from "@/components/b/MinistryBlocks";
 import { ChA, ChLi, ChOl } from "@/components/primitives";
+import { photo, withCraft } from "@/lib/cms/pages";
 
 export const metadata = pageMetadata({ title: m.meta.title, description: m.meta.description, path: m.href });
 
-export default function DiscipleshipPage() {
+export default async function DiscipleshipPage() {
+  await withCraft("site", "pagePhotos", "discipleship", "ministries");
   return (
     <>
       <MinistryHero
@@ -64,7 +66,7 @@ export default function DiscipleshipPage() {
         <Grid templateColumns={{ base: "1fr", lg: "672px minmax(0, 1fr)" }} gap={{ base: "8", lg: "56px" }} alignItems="center">
           {/* Figma: a 672 × 315 frame with a 10px radius */}
           <Box css={{ "& > *": { aspectRatio: { base: "16 / 9", lg: "672 / 315" }, borderRadius: "10px" } }}>
-            <LiteYouTube id={m.plugInVideo.id} title={m.plugInVideo.title} poster="school.hero" />
+            <LiteYouTube id={m.plugInVideo.id} title={m.plugInVideo.title} poster={photo("school.hero")} />
           </Box>
           <Stack gap="4">
             <Heading as="h2" textStyle="h2" maxW="20rem">

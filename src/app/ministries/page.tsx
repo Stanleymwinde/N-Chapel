@@ -6,6 +6,7 @@ import { Breadcrumbs } from "@/components/layout/Breadcrumbs";
 import { Circled } from "@/components/ministries/Circled";
 import { MinistryClosing } from "@/components/ministries/MinistryClosing";
 import { MinistryPhotoCard } from "@/components/ministries/MinistryPhotoCard";
+import { withCraft } from "@/lib/cms/pages";
 
 export const metadata = pageMetadata({ title: page.meta.title, description: page.meta.description, path: "/ministries" });
 
@@ -25,7 +26,8 @@ function SectionHead({ id, title, text }: { id: string; title: string; text: str
   );
 }
 
-export default function MinistriesPage() {
+export default async function MinistriesPage() {
+  await withCraft("site", "pagePhotos", "ministries");
   // The index closes on an invitation to serve, so the grid fills evenly (4 × 2)
   const focus = [
     ...page.byFocus,

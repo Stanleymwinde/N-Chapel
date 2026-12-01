@@ -7,6 +7,7 @@ import { NextStepBand } from "@/components/NextStepBand";
 import { FormWithAside, IntroWithFacts } from "@/components/get-involved/GetInvolvedParts";
 import { LightHero } from "@/components/layout/LightHero";
 import { Section } from "@/components/layout/Section";
+import { photo, withCraft } from "@/lib/cms/pages";
 
 export const metadata = pageMetadata({
   title: "School of Ministry",
@@ -15,13 +16,14 @@ export const metadata = pageMetadata({
   path: "/get-involved/school-of-ministry",
 });
 
-export default function SchoolOfMinistryPage() {
+export default async function SchoolOfMinistryPage() {
+  await withCraft("site", "pagePhotos", "schoolOfMinistry");
   return (
     <>
       <LightHero
         title={schoolOfMinistry.title}
         intro={schoolOfMinistry.intro}
-        image="school.hero"
+        image={photo("school.hero")}
         titleMaxW="360px"
         breadcrumbs={[{ label: "Get involved", href: "/get-involved" }, { label: "School of Ministry" }]}
         actions={

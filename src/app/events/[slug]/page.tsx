@@ -16,6 +16,7 @@ import { RichText, plainText } from "@/components/RichText";
 import { PageHero } from "@/components/layout/PageHero";
 import { Prose, Section } from "@/components/layout/Section";
 import { AlertIndicator, AlertRoot, AlertTitle } from "@/components/primitives";
+import { withCraft } from "@/lib/cms/pages";
 
 /** Events added in Craft after the build get their page on first visit. */
 export const dynamicParams = true;
@@ -41,6 +42,7 @@ export async function generateMetadata({ params }: PageProps<"/events/[slug]">):
 }
 
 export default async function EventPage({ params }: PageProps<"/events/[slug]">) {
+  await withCraft("site", "pagePhotos");
   const { slug } = await params;
   const event = await find(slug);
   if (!event) notFound();

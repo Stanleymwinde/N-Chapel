@@ -8,6 +8,8 @@ import { FormWithAside, SignUpSteps } from "@/components/get-involved/GetInvolve
 import { TeamFinder } from "@/components/get-involved/TeamFinder";
 import { LightHero } from "@/components/layout/LightHero";
 import { Section } from "@/components/layout/Section";
+import { photo, withCraft } from "@/lib/cms/pages";
+import { site } from "@content/site";
 
 export const metadata = pageMetadata({
   title: "Serve on a team",
@@ -16,13 +18,14 @@ export const metadata = pageMetadata({
   path: "/get-involved/serve",
 });
 
-export default function ServePage() {
+export default async function ServePage() {
+  await withCraft("site", "pagePhotos", "serve");
   return (
     <>
       <LightHero
         title={serve.title}
         intro={serve.heroIntro}
-        image="serve.hero"
+        image={photo("serve.hero")}
         breadcrumbs={[{ label: "Get involved", href: "/get-involved" }, { label: "Serve on a team" }]}
         actions={
           <LinkButton href="#serve-form" variant="primary" size="lg">
@@ -51,7 +54,7 @@ export default function ServePage() {
               </Box>
               <SignUpSteps steps={serve.steps} />
             </Stack>
-            <TeamFinder teams={serve.teams} areas={serve.teamAreas} guide={serve.document} formId="serve-form" note={serve.teamsTodo} />
+            <TeamFinder teams={serve.teams} areas={serve.teamAreas} guide={serve.document} whatsappUrl={site.whatsapp.url} formId="serve-form" note={serve.teamsTodo} />
           </Grid>
         </Box>
       </Box>

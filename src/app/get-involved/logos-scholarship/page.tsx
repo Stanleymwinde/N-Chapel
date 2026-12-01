@@ -6,6 +6,7 @@ import { NextStepBand } from "@/components/NextStepBand";
 import { RichText } from "@/components/RichText";
 import { LightHero } from "@/components/layout/LightHero";
 import { Section } from "@/components/layout/Section";
+import { photo, withCraft } from "@/lib/cms/pages";
 
 export const metadata = pageMetadata({
   title: "Logos Scholarship Fund",
@@ -13,13 +14,14 @@ export const metadata = pageMetadata({
   path: "/get-involved/logos-scholarship",
 });
 
-export default function LogosScholarshipPage() {
+export default async function LogosScholarshipPage() {
+  await withCraft("site", "pagePhotos", "logosScholarship");
   return (
     <>
       <LightHero
         title={logosScholarship.title}
         intro={logosScholarship.intro}
-        image="logos.hero"
+        image={photo("logos.hero")}
         breadcrumbs={[{ label: "Get involved", href: "/get-involved" }, { label: "Logos Scholarship Fund" }]}
         flushBottom
       />

@@ -16,6 +16,7 @@ import { Breadcrumbs } from "@/components/layout/Breadcrumbs";
 import { LearnMore, learnMoreHover } from "@/components/ministries/Circled";
 import { MinistryClosing } from "@/components/ministries/MinistryClosing";
 import { ChA, ChDetails, ChLi, ChOl, ChSummary } from "@/components/primitives";
+import { photo, withCraft } from "@/lib/cms/pages";
 
 export const metadata = pageMetadata({
   title: give.meta.title,
@@ -57,6 +58,7 @@ function WayIcon({ children }: { children: React.ReactNode }) {
 }
 
 export default async function GivePage() {
+  await withCraft("site", "pagePhotos", "give");
   const events = await getEventEntries();
   const { bank } = site.giving;
   const drive = events.find((e) => e.slug === "ppi-bible-drive");
@@ -78,7 +80,7 @@ export default async function GivePage() {
           </Box>
           <Box position="relative" borderRadius="14px" overflow="hidden" bg="#3A2E2A" color="white">
             <Box position="absolute" inset="0">
-              <Img slot="give.hero" priority decorative sizes="(min-width: 1280px) 1200px, 100vw" />
+              <Img slot={photo("give.hero")} priority decorative sizes="(min-width: 1280px) 1200px, 100vw" />
             </Box>
             <Box position="absolute" inset="0" bg="rgba(42, 31, 40, 0.7)" aria-hidden="true" />
             <Stack position="relative" alignItems="center" justifyContent="center" textAlign="center" gap="22px" px={{ base: "6", md: "10" }} py={{ base: "16", md: "12" }} minH={{ md: "512px" }}>

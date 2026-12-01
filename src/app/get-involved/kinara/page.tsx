@@ -7,6 +7,7 @@ import { NextStepBand } from "@/components/NextStepBand";
 import { ApplySteps, FormWithAside, IntroWithFacts, LevelCard } from "@/components/get-involved/GetInvolvedParts";
 import { LightHero } from "@/components/layout/LightHero";
 import { Section } from "@/components/layout/Section";
+import { photo, withCraft } from "@/lib/cms/pages";
 
 export const metadata = pageMetadata({
   title: "Kinara leadership programme",
@@ -15,13 +16,14 @@ export const metadata = pageMetadata({
   path: "/get-involved/kinara",
 });
 
-export default function KinaraPage() {
+export default async function KinaraPage() {
+  await withCraft("site", "pagePhotos", "kinara");
   return (
     <>
       <LightHero
         title={kinara.title}
         intro={kinara.intro}
-        image="kinara.hero"
+        image={photo("kinara.hero")}
         media={{ width: 535, height: 429 }}
         titleMaxW="400px"
         breadcrumbs={[{ label: "Get involved", href: "/get-involved" }, { label: "Kinara" }]}

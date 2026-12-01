@@ -5,6 +5,7 @@ import { NextStepBand } from "@/components/NextStepBand";
 import { IndexHero } from "@/components/blog/IndexHero";
 import { PublicationCard } from "@/components/publications/PublicationCard";
 import { pageMetadata } from "@/lib/metadata";
+import { photo, withCraft } from "@/lib/cms/pages";
 
 export const metadata = pageMetadata({
   title: "Publications",
@@ -21,6 +22,7 @@ const CATEGORIES: { key: PublicationCategory; title: string }[] = [
 ];
 
 export default async function PublicationsPage() {
+  await withCraft("site", "pagePhotos");
   const publications = await getPublications();
   const groups = CATEGORIES.map((c) => ({
     ...c,
@@ -33,7 +35,7 @@ export default async function PublicationsPage() {
         introMaxW="600px"
         title="Publications"
         intro="Annual reports, our strategic direction, and leadership and ministry booklets from Nairobi Chapel Ngong Road. Read about each one here, then download the full PDF."
-        image="pub.hero"
+        image={photo("pub.hero")}
       />
 
       {/* One shelf: each category is a row, its label in the left column */}

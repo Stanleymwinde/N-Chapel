@@ -9,10 +9,12 @@ import { MinistryHero } from "@/components/ministries/MinistryHero";
 import { MoreMinistries } from "@/components/ministries/MoreMinistries";
 import { ChA, ChDd, ChDiv, ChDl, ChDt } from "@/components/primitives";
 import { Callout, MSection } from "@/components/b/MinistryBlocks";
+import { withCraft } from "@/lib/cms/pages";
 
 export const metadata = pageMetadata({ title: m.meta.title, description: m.meta.description, path: m.href });
 
-export default function CounsellingPage() {
+export default async function CounsellingPage() {
+  await withCraft("site", "pagePhotos", "counselling", "ministries");
   return (
     <>
       <MinistryHero

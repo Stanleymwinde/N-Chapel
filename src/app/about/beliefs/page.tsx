@@ -7,6 +7,7 @@ import { Squiggle } from "@/components/home/Squiggle";
 import { ArticleIndex } from "@/components/about/ArticleIndex";
 import { pageMetadata } from "@/lib/metadata";
 import { ChA, ChLi, ChOl, ChUl } from "@/components/primitives";
+import { photo, withCraft } from "@/lib/cms/pages";
 
 export const metadata = pageMetadata({
   title: "What we believe",
@@ -39,7 +40,7 @@ function Hero() {
           </Stack>
           <Box position="relative" aspectRatio="586.5 / 469" borderRadius="10px" overflow="hidden" bg="bg.tint">
             <Box position="absolute" top="50%" left="50%" w="79.97%" h="125.05%" transform="translate(-50%, -50%) rotate(-90deg)">
-              <Img slot="beliefs.hero" priority sizes="(min-width: 768px) 470px, 80vw" />
+              <Img slot={photo("beliefs.hero")} priority sizes="(min-width: 768px) 470px, 80vw" />
             </Box>
           </Box>
         </Grid>
@@ -138,7 +139,8 @@ function Article({ a, n, last }: { a: (typeof articles)[number]; n: number; last
   );
 }
 
-export default function BeliefsPage() {
+export default async function BeliefsPage() {
+  await withCraft("site", "pagePhotos", "beliefs");
   return (
     <>
       <Hero />

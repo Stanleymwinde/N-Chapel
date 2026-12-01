@@ -5,6 +5,7 @@ import { Section } from "@/components/layout/Section";
 import { NextStepBand } from "@/components/NextStepBand";
 import { pageMetadata } from "@/lib/metadata";
 import { ChA, ChCaption, ChTable, ChTbody, ChTd, ChTh, ChThead, ChTr } from "@/components/primitives";
+import { withCraft } from "@/lib/cms/pages";
 
 export const metadata = pageMetadata({
   title: "Image credits",
@@ -12,7 +13,8 @@ export const metadata = pageMetadata({
   path: "/credits",
 });
 
-export default function CreditsPage() {
+export default async function CreditsPage() {
+  await withCraft("site", "pagePhotos");
   const placeholders = allMedia.filter((m) => m.isPlaceholder).length;
   return (
     <>

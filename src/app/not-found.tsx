@@ -2,13 +2,15 @@ import { Box, Container, Heading, HStack, Input, Stack, Text } from "@chakra-ui/
 import { Search } from "lucide-react";
 import { LinkButton, Button } from "@/components/Button";
 import { ChForm, ChLabel } from "@/components/primitives";
+import { withCraft } from "@/lib/cms/pages";
 
 export const metadata = {
   title: "Page not found",
   description: "We couldn't find that page. Plan your visit, watch a sermon or search our resources.",
 };
 
-export default function NotFound() {
+export default async function NotFound() {
+  await withCraft("site", "pagePhotos");
   return (
     <Box as="section" aria-labelledby="nf-title" bg="bg.warm" py={{ base: "16", md: "24" }}>
       <Container maxW="container" px={{ base: "5", md: "8" }}>

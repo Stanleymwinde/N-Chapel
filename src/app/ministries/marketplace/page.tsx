@@ -6,10 +6,12 @@ import { MinistryHero } from "@/components/ministries/MinistryHero";
 import { MoreMinistries } from "@/components/ministries/MoreMinistries";
 import { MSection } from "@/components/b/MinistryBlocks";
 import { ChLi, ChOl, ChUl } from "@/components/primitives";
+import { withCraft } from "@/lib/cms/pages";
 
 export const metadata = pageMetadata({ title: m.meta.title, description: m.meta.description, path: m.href });
 
-export default function MarketplacePage() {
+export default async function MarketplacePage() {
+  await withCraft("site", "pagePhotos", "marketplace", "ministries");
   return (
     <>
       <MinistryHero m={m} crumb="Marketplace Ministry" />

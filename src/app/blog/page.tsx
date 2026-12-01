@@ -8,6 +8,7 @@ import { NextStepBand } from "@/components/NextStepBand";
 import { IndexHero } from "@/components/blog/IndexHero";
 import { BlogFilters } from "@/components/blog/BlogFilters";
 import { PostCard } from "@/components/blog/PostCard";
+import { photo, withCraft } from "@/lib/cms/pages";
 
 export const metadata = pageMetadata({
   title: "Blog",
@@ -34,6 +35,7 @@ function StaticList({ posts }: { posts: Post[] }) {
 }
 
 export default async function BlogPage() {
+  await withCraft("site", "pagePhotos");
   const posts = await getPosts();
   const categories = Array.from(new Set(posts.map((p) => p.category))) as PostCategory[];
   const authors = Array.from(new Set(posts.map((p) => p.author))).sort((a, b) => a.localeCompare(b));
@@ -43,7 +45,7 @@ export default async function BlogPage() {
       <IndexHero
         title="Blog"
         intro="Sermon notes and devotionals from our pastors, to help you keep thinking about Sunday’s message through the week."
-        image="blog.index"
+        image={photo("blog.index")}
       />
 
       <Section tone="warm" id="posts" label="Blog posts">
