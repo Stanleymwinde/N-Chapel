@@ -8,7 +8,8 @@ import { CRAFT_TAG } from "@/lib/craft/client";
  *
  *   POST https://<site>/api/revalidate?secret=<CRAFT_REVALIDATE_SECRET>
  *
- * Pages refresh as they're next visited (stale-while-revalidate).
+ * The cached Craft data is expired outright, so the very next visit to any page
+ * fetches fresh content (no stale copy is served first).
  */
 export async function POST(request: Request) {
   const secret = process.env.CRAFT_REVALIDATE_SECRET;
@@ -16,7 +17,7 @@ export async function POST(request: Request) {
   if (!secret || given !== secret) {
     return NextResponse.json({ ok: false, error: "Invalid secret" }, { status: 401 });
   }
-  revalidateTag(CRAFT_TAG, "max");
+  revalidateTag(CRAFT_TAG, { expire: 0 });
   // Pages that list Craft content are revalidated with their data; this also refreshes
   // pages whose list of slugs changed (new or deleted entries).
   revalidatePath("/", "layout");
