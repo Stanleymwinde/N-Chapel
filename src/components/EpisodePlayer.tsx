@@ -1,22 +1,53 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useId, useState } from "react";
 import { Box, Button } from "@chakra-ui/react";
 import { Play } from "lucide-react";
 
 /**
  * A podcast episode player. Nothing loads until "Play" is pressed (so a page
  * of episodes stays light); then the browser's own audio controls take its
- * place, which are keyboard and screen-reader accessible. Starting one
- * episode pauses any other that is playing. The button follows the Figma
- * "Button / Play" (purple, 14.5px) and "Play latest" (gold, 15px) pills.
+ * place, which are keyboard and screen-reader accessible. Opening one
+ * episode closes any other open player (back to its Play button). The button
+ * follows the Figma "Button / Play" (purple, 14.5px) and "Play latest" (gold, 15px) pills.
  */
-export function EpisodePlayer({ src, title, duration, tone = "light", size = "md" }: { src: string; title: string; duration?: string; tone?: "light" | "dark"; size?: "md" | "lg" }) {
+const OPEN_EVENT = "nc:episode-open";
+
+export function EpisodePlayer({
+  src,
+  title,
+  duration,
+  tone = "light",
+  size = "md",
+  fullWidth = false,
+}: {
+  src: string;
+  title: string;
+  duration?: string;
+  tone?: "light" | "dark";
+  size?: "md" | "lg";
+  /** Fill the container instead of a fixed 20rem on tablet/desktop */
+  fullWidth?: boolean;
+}) {
   const [on, setOn] = useState(false);
+  const id = useId();
+
+  // Only one player open at a time: when another episode opens or starts playing, close this one
+  useEffect(() => {
+    if (!on) return;
+    const close = (e: Event) => {
+      if ((e as CustomEvent<string>).detail !== id) setOn(false);
+    };
+    window.addEventListener(OPEN_EVENT, close);
+    return () => window.removeEventListener(OPEN_EVENT, close);
+  }, [on, id]);
+  const announce = () => window.dispatchEvent(new CustomEvent(OPEN_EVENT, { detail: id }));
 
   if (on) {
     return (
-      <Box w="full" maxW="34rem">
+      // A definite width: the audio's `width: 100%` counts as zero when its parent sizes
+      // to content (e.g. an `auto` grid column), which made the controls vanish.
+      <Box w={fullWidth ? "full" : { base: "full", md: "20rem" }} maxW={fullWidth ? "34rem" : "full"}>
         <audio
           controls
           autoPlay
@@ -24,11 +55,7 @@ export function EpisodePlayer({ src, title, duration, tone = "light", size = "md
           src={src}
           aria-label={`Play ${title}`}
           style={{ width: "100%", colorScheme: tone === "dark" ? "dark" : "light" }}
-          onPlay={(e) => {
-            document.querySelectorAll("audio").forEach((a) => {
-              if (a !== e.currentTarget) a.pause();
-            });
-          }}
+          onPlay={announce}
         >
           <a href={src}>Download the episode</a>
         </audio>
@@ -39,7 +66,10 @@ export function EpisodePlayer({ src, title, duration, tone = "light", size = "md
   return (
     <Button
       type="button"
-      onClick={() => setOn(true)}
+      onClick={() => {
+        announce();
+        setOn(true);
+      }}
       variant={tone === "dark" ? "accent" : "primary"}
       size={size}
       h="auto"

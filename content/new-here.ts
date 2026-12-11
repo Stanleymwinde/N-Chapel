@@ -144,6 +144,17 @@ export const visit = {
     ],
   },
 
+  /** The printed welcome booklet, to read online or download */
+  booklet: {
+    eyebrow: "New visitors booklet",
+    title: "Get to know Nairobi Chapel",
+    text: "Our welcome booklet tells you more about who we are: our history, our values, what we believe and how you can find your place in the Chapel family.",
+    pdfUrl: "/media/visit/new-visitors-booklet-june-2026.pdf",
+    fileSize: "2.1 MB",
+    meta: "24 pages · June 2026",
+    cover: "visit.booklet",
+  },
+
   faq: [
     {
       question: "When should I arrive?",

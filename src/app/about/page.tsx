@@ -278,6 +278,9 @@ function TTrack() {
           <LinkButton href="/get-involved/groups" variant="secondary">
             Find an eGroup
           </LinkButton>
+          <LinkButton href={tTrack.chart.href} external variant="secondary" aria-label={`${tTrack.chart.label}: view the full ${tTrack.title} chart (opens in a new tab)`}>
+            {tTrack.chart.label}
+          </LinkButton>
         </HStack>
       </Container>
     </Box>

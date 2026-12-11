@@ -36,6 +36,8 @@ export const about = {
   tTrack: {
     title: "The Transformation Track",
     intro: "Our discipleship pathway: four stages from first visit to sent-out disciple.",
+    /** The full T-Track chart, opened by the "Learn more" button */
+    chart: { label: "Learn more", href: "/media/about/transformation-track.png" },
     steps: [
       { title: "Reach", text: "Reaching friends, family and contacts. Sunday services are the door into the family." },
       {

@@ -10,6 +10,7 @@ import { Img } from "@/components/Img";
 import { RichText } from "@/components/RichText";
 import { enter, FormCard, infoLabel, sectionHeading, SmallCrumbs, Swooshed, WelcomeRibbons, Wrap } from "@/components/new-here/NewHereParts";
 import { ChA, ChLi, ChUl } from "@/components/primitives";
+import { PdfDownload } from "@/components/share/PdfPreview";
 import { photo, withCraft } from "@/lib/cms/pages";
 
 export const metadata = pageMetadata({
@@ -339,9 +340,58 @@ export default async function PlanYourVisitPage() {
         </Wrap>
       </Box>
 
+      {/* 7. The new visitors booklet: view online or download */}
+      <Box as="section" id="booklet" aria-labelledby="booklet-heading" bg="bg.canvas" pb={{ base: "16", md: "24" }} scrollMarginTop="96px">
+        <Wrap>
+          <Grid
+            templateColumns={{ base: "minmax(0, 1fr)", md: "220px minmax(0, 1fr)", lg: "280px minmax(0, 1fr)" }}
+            gap={{ base: "6", md: "10", lg: "14" }}
+            alignItems="center"
+            bg="bg.warm"
+            borderRadius="16px"
+            p={{ base: "5", md: "8", lg: "10" }}
+          >
+            <ChA
+              href={visit.booklet.pdfUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={`Open the ${visit.booklet.eyebrow} (PDF, opens in a new tab)`}
+              display="block"
+              position="relative"
+              w={{ base: "180px", md: "full" }}
+              aspectRatio="1"
+              borderRadius="10px"
+              overflow="hidden"
+              bg="bg.muted"
+              boxShadow="0 10px 28px rgba(28, 23, 38, 0.16)"
+              transition="transform 200ms ease"
+              _hover={{ transform: "translateY(-3px)" }}
+              _focusVisible={{ outline: "2px solid", outlineColor: "brand.fg", outlineOffset: "3px" }}
+            >
+              <Img slot={photo(visit.booklet.cover)} decorative sizes="(min-width: 1024px) 280px, (min-width: 768px) 220px, 180px" />
+            </ChA>
+            <Stack gap="14px" alignItems="flex-start">
+              <Text {...infoLabel}>{visit.booklet.eyebrow}</Text>
+              <Heading as="h2" id="booklet-heading" {...sectionHeading}>
+                {visit.booklet.title}
+              </Heading>
+              <Text lineHeight="1.65" maxW="560px">
+                {visit.booklet.text}
+              </Text>
+              <Text fontSize="0.875rem" color="fg.muted">
+                {visit.booklet.meta} · PDF
+              </Text>
+              <Box pt="1">
+                <PdfDownload pdfUrl={visit.booklet.pdfUrl} title={visit.booklet.eyebrow} fileSize={visit.booklet.fileSize} variant="primary" />
+              </Box>
+            </Stack>
+          </Grid>
+        </Wrap>
+      </Box>
+
       <WelcomeRibbons tall />
 
-      {/* 7. Let us know you're coming */}
+      {/* 8. Let us know you're coming */}
       <Box as="section" id="coming" aria-label="Let us know you're coming" bg="bg.warm" pb={{ base: "16", md: "24" }} scrollMarginTop="96px">
         <Wrap>
           <FormCard form={visitForm} />

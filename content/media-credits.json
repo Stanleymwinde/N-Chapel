@@ -97,6 +97,21 @@
       "isPlaceholder": false
     },
     {
+      "key": "visit.booklet",
+      "file": "/media/visit/booklet-cover.jpg",
+      "width": 900,
+      "height": 900,
+      "sourceSite": null,
+      "sourceUrl": null,
+      "author": null,
+      "licence": null,
+      "usedOn": [
+        "/new-here/plan-your-visit"
+      ],
+      "altText": "Cover of the Nairobi Chapel Ngong Road New Visitors Booklet: Welcome, with church members jumping for joy",
+      "isPlaceholder": false
+    },
+    {
       "key": "newhere.visit-worship",
       "file": "/media/newhere/visit-worship.jpg",
       "width": 1536,
@@ -156,6 +171,21 @@
         "/watch"
       ],
       "altText": "A camera operator with a gimbal rig filming an outdoor event as a crowd looks on",
+      "isPlaceholder": false
+    },
+    {
+      "key": "podcast.hero",
+      "file": "/media/watch/Podcast.JPG",
+      "width": 1280,
+      "height": 902,
+      "sourceSite": null,
+      "sourceUrl": null,
+      "author": null,
+      "licence": null,
+      "usedOn": [
+        "/podcasts"
+      ],
+      "altText": "Nairobi Chapel Ngong Road Podcast artwork: a vintage microphone under a spotlight on a blue background",
       "isPlaceholder": false
     },
     {

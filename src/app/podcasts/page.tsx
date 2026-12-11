@@ -8,7 +8,8 @@ import { PLATFORM_MARKS } from "@/components/BrandMarks";
 import { Breadcrumbs } from "@/components/layout/Breadcrumbs";
 import { MinistryClosing } from "@/components/ministries/MinistryClosing";
 import { ChA, ChDetails, ChSummary } from "@/components/primitives";
-import { withCraft } from "@/lib/cms/pages";
+import { Img } from "@/components/Img";
+import { photo, withCraft } from "@/lib/cms/pages";
 
 export const metadata = pageMetadata({
   title: "Podcast",
@@ -71,7 +72,7 @@ function EpisodeRow({ e, compact }: { e: PodcastEpisode; compact?: boolean }) {
           </Text>
         )}
       </Stack>
-      <Box justifySelf={{ base: "start", md: "end" }}>
+      <Box justifySelf={{ base: "stretch", md: "end" }}>
         <EpisodePlayer src={e.audio} title={label(e)} duration={e.duration} size="md" />
       </Box>
     </Grid>
@@ -156,8 +157,19 @@ export default async function PodcastPage() {
           <Box px={{ base: "1", md: "0" }} mb="7">
             <Breadcrumbs items={[{ label: "Watch", href: "/watch" }, { label: "Podcast" }]} tone="light" />
           </Box>
-          <Box borderRadius={{ base: "xl", md: "24px" }} overflow="hidden" bg="#1C1726" color="white">
-            <Grid templateColumns={{ base: "1fr", lg: "minmax(0, 1fr) 460px" }} gap={{ base: "10", lg: "14" }} alignItems="center" px={{ base: "5", md: "10", lg: "16" }} py={{ base: "12", md: "16", lg: "72px" }}>
+          <Box position="relative" borderRadius={{ base: "xl", md: "24px" }} overflow="hidden" bg="#1C1726" color="white">
+            {/* Podcast artwork as the background, darkened so the text and player stay readable */}
+            <Img slot={photo("podcast.hero")} priority decorative sizes="(min-width: 1280px) 1216px, 100vw" />
+            <Box
+              aria-hidden="true"
+              position="absolute"
+              inset="0"
+              bgImage={{
+                base: "linear-gradient(180deg, rgba(28,23,38,0.82) 0%, rgba(28,23,38,0.9) 100%)",
+                lg: "linear-gradient(90deg, rgba(28,23,38,0.9) 0%, rgba(28,23,38,0.72) 55%, rgba(28,23,38,0.55) 100%)",
+              }}
+            />
+            <Grid position="relative" templateColumns={{ base: "1fr", lg: "minmax(0, 1fr) 460px" }} gap={{ base: "10", lg: "14" }} alignItems="center" px={{ base: "5", md: "10", lg: "16" }} py={{ base: "12", md: "16", lg: "72px" }}>
               <Stack gap="22px">
                 <Text fontSize="13px" fontWeight="600" letterSpacing="1.04px" textTransform="uppercase" color="accent.highlight" css={enter(0)}>
                   {site.podcast.name}
@@ -201,7 +213,7 @@ export default async function PodcastPage() {
                     </Text>
                   )}
                   <Box>
-                    <EpisodePlayer src={latest.audio} title={label(latest)} duration={latest.duration} tone="dark" size="lg" />
+                    <EpisodePlayer src={latest.audio} title={label(latest)} duration={latest.duration} tone="dark" size="lg" fullWidth />
                   </Box>
                 </Stack>
               )}
@@ -247,6 +259,8 @@ export default async function PodcastPage() {
               {earlier.map((s) => (
                 <ChDetails
                   key={s.series}
+                  // Same name = an exclusive accordion: opening one series closes the others
+                  name="earlier-series"
                   borderBottomWidth="1px"
                   borderColor="#D9D3DF"
                   css={{ "& summary::-webkit-details-marker": { display: "none" }, "&[open] .chev": { transform: "rotate(180deg)" } }}
