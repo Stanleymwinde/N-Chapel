@@ -1,7 +1,8 @@
 /**
  * Talks to the Craft CMS GraphQL API (https://cms.nairobichapelngongroad.org/api).
  *
- * - Requests go out as GET so Next.js can cache them. Every Craft request is tagged
+ * - Requests go out as POST (the CMS host caches GETs and serves stale data); Next.js
+ *   still caches them via force-cache. Every Craft request is tagged
  *   "craft", so one call to /api/revalidate refreshes everything at once.
  * - Cached results are refreshed in the background every CRAFT_REVALIDATE seconds
  *   (default 300 = 5 minutes).
@@ -15,9 +16,6 @@ const REVALIDATE = Number(process.env.CRAFT_REVALIDATE ?? 300);
 
 export const CRAFT_TAG = "craft";
 
-/** Longer URLs are sent as POST (servers commonly reject URLs over ~8 KB). */
-const MAX_GET_URL = 2000;
-
 /** True when a Craft endpoint is configured. */
 export const craftEnabled = ENDPOINT !== "";
 
@@ -29,9 +27,12 @@ export async function craftQuery<T>(query: string, variables: Record<string, unk
   const url = new URL(ENDPOINT);
   url.searchParams.set("query", compact);
   if (hasVars) url.searchParams.set("variables", JSON.stringify(variables));
-  // Page queries can be tens of KB; the CMS server rejects long URLs (414), so send
-  // those as POST. `force-cache` makes Next.js cache POSTs too (keyed on the body).
-  const usePost = url.href.length > MAX_GET_URL;
+  // Always POST. The CMS host has a proxy cache in front of /api that stores GET responses
+  // by URL and is not cleared when content is saved in Craft, so GETs returned stale data
+  // (X-Proxy-Cache: HIT). Proxies don't cache POST, and long page queries would hit the
+  // URL limit (414) anyway. `force-cache` keeps Next.js caching POSTs (keyed on the body),
+  // so CRAFT_REVALIDATE and /api/revalidate still apply.
+  const usePost = true;
 
   const headers: Record<string, string> = {
     Accept: "application/json",
